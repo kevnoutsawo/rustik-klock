@@ -1,0 +1,355 @@
+/* ============================================================
+   RUSTIK KLOCK — Hardware Audio Device Design System
+   ============================================================ */
+
+:root {
+  /* Chassis & Surfaces */
+  --chassis-base: #1a1a1e;
+  --chassis-light: #242428;
+  --chassis-mid: #1e1e22;
+  --recessed-bay: #111114;
+  --recessed-deep: #0c0c0e;
+
+  /* Accent Colors — LED & Indicator Palette */
+  --accent-amber: #f5a623;
+  --accent-amber-dim: #a06d10;
+  --accent-teal: #3ecdc6;
+  --accent-red: #e74c3c;
+  --accent-green: #4caf50;
+
+  /* Text — Silkscreen & Readout */
+  --text-primary: #e0ddd5;
+  --text-secondary: #777770;
+  --text-dim: #555550;
+  --text-label: #999990;
+
+  /* Shadows & Edges */
+  --shadow-inset-bay: inset 0 2px 8px rgba(0,0,0,0.7), inset 0 0 2px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-raised: 0 2px 4px rgba(0,0,0,0.5), 0 1px 0 rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.07);
+  --shadow-pressed: inset 0 2px 6px rgba(0,0,0,0.6), inset 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-groove-tl: 1px 1px 0 rgba(0,0,0,0.5);
+  --shadow-groove-br: -1px -1px 0 rgba(255,255,255,0.04);
+
+  /* LED Glows */
+  --glow-amber: 0 0 8px rgba(245,166,35,0.4), 0 0 20px rgba(245,166,35,0.15);
+  --glow-teal: 0 0 8px rgba(62,205,198,0.4), 0 0 20px rgba(62,205,198,0.15);
+  --glow-red: 0 0 8px rgba(231,76,60,0.4), 0 0 20px rgba(231,76,60,0.15);
+
+  /* Typography */
+  --font-label: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-readout: 'JetBrains Mono', 'IBM Plex Mono', 'Fira Code', monospace;
+
+  /* Text Effects */
+  --text-stamp: 0 1px 0 rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.5);
+  --text-glow-amber: 0 0 8px rgba(245,166,35,0.4), 0 0 20px rgba(245,166,35,0.15);
+  --text-glow-teal: 0 0 8px rgba(62,205,198,0.4), 0 0 20px rgba(62,205,198,0.15);
+
+  font-family: var(--font-label);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--chassis-base);
+}
+
+/* ============================================================
+   BRUSHED METAL TEXTURE
+   ============================================================ */
+body {
+  margin: 0;
+  min-width: 700px;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(
+      0.5deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(0,0,0,0.02) 1px,
+      rgba(255,255,255,0.01) 2px,
+      transparent 3px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, #1e1e22 0%, #1a1a1e 30%, #161618 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   APP CHASSIS
+   ============================================================ */
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      0.5deg,
+      rgba(255,255,255,0.012) 0px,
+      rgba(0,0,0,0.018) 1px,
+      rgba(255,255,255,0.008) 2px,
+      transparent 3px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, var(--chassis-light) 0%, var(--chassis-base) 100%);
+}
+
+/* ============================================================
+   HEADER — Engraved Nameplate
+   ============================================================ */
+.header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--chassis-light) 0%, var(--chassis-mid) 100%);
+  border-bottom: 1px solid rgba(0,0,0,0.5);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04);
+  position: relative;
+}
+
+.header h1 {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  text-shadow: var(--text-stamp);
+}
+
+/* ============================================================
+   NAVIGATION — Transport Control Buttons
+   ============================================================ */
+.nav-tabs {
+  display: flex;
+  height: 56px;
+  background: linear-gradient(180deg, var(--chassis-mid) 0%, var(--chassis-base) 100%);
+  padding: 8px clamp(12px, 3vw, 48px) 10px;
+  gap: clamp(6px, 0.5vw, 12px);
+  border-bottom: 1px solid rgba(0,0,0,0.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.nav-tab {
+  flex: 1;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+  padding-top: 10px;
+
+  /* Rubber-dome button surface */
+  background: linear-gradient(180deg, #2a2a2e 0%, #222226 100%);
+  color: var(--text-dim);
+  text-shadow: var(--text-stamp);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.5),
+    0 1px 0 rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+/* LED indicator dot above text */
+.nav-tab::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #333;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text-secondary);
+}
+
+.nav-tab:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.4),
+    inset 0 2px 4px rgba(0,0,0,0.4),
+    inset 0 -1px 0 rgba(255,255,255,0.03);
+}
+
+/* Active state — lit up */
+.nav-tab.active {
+  background: linear-gradient(180deg, #2e2c32 0%, #26242a 100%);
+  color: var(--text-primary);
+
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.5),
+    0 1px 0 rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Amber LED glow when active */
+.nav-tab.active::before {
+  background: var(--accent-amber);
+  box-shadow:
+    0 0 3px var(--accent-amber),
+    0 0 8px rgba(245,166,35,0.5),
+    0 0 16px rgba(245,166,35,0.2);
+}
+
+/* ============================================================
+   TAB CONTENT — Recessed Bay
+   ============================================================ */
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(16px, 2vw, 32px) clamp(16px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 24px);
+  background: var(--recessed-bay);
+  box-shadow: var(--shadow-inset-bay);
+  border-top: 1px solid rgba(0,0,0,0.3);
+}
+
+/* Cap content width on very wide screens */
+@media (min-width: 1400px) {
+  .tab-content {
+    padding-left: max(48px, calc((100vw - 1200px) / 2));
+    padding-right: max(48px, calc((100vw - 1200px) / 2));
+  }
+}
+
+/* ============================================================
+   PANEL — Recessed Module Bay
+   ============================================================ */
+.panel {
+  background:
+    linear-gradient(180deg, #161618 0%, #131315 100%);
+  border-radius: 4px;
+  padding: 1.25rem;
+  box-shadow:
+    inset 0 1px 4px rgba(0,0,0,0.5),
+    0 1px 0 rgba(255,255,255,0.03);
+  /* Milled edge groove */
+  border: 1px solid rgba(0,0,0,0.3);
+  border-bottom-color: rgba(255,255,255,0.04);
+  border-right-color: rgba(255,255,255,0.04);
+}
+
+/* ============================================================
+   BUTTONS — Physical Hardware Style
+   ============================================================ */
+.btn-physical {
+  border: none;
+  border-radius: 4px;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  color: var(--text-primary);
+  text-shadow: var(--text-stamp);
+  transition: all 0.08s ease;
+
+  /* 3-layer raised button */
+  background: linear-gradient(180deg, #2e2e32 0%, #2a2a2e 100%);
+  box-shadow:
+    0 3px 6px rgba(0,0,0,0.4),
+    0 1px 0 #000,
+    inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.btn-physical:active {
+  background: linear-gradient(180deg, #262628 0%, #2a2a2e 100%);
+  box-shadow: var(--shadow-pressed);
+  transform: translateY(1px);
+}
+
+.btn-physical:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ============================================================
+   LIST ITEM — Module Row
+   ============================================================ */
+.list-item {
+  background: linear-gradient(180deg, #181819 0%, #141415 100%);
+  border-radius: 3px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(0,0,0,0.3);
+  border-bottom-color: rgba(255,255,255,0.03);
+  border-right-color: rgba(255,255,255,0.03);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   LOADING STATE
+   ============================================================ */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  text-shadow: var(--text-stamp);
+  background:
+    repeating-linear-gradient(
+      0.5deg,
+      rgba(255,255,255,0.012) 0px,
+      rgba(0,0,0,0.018) 1px,
+      rgba(255,255,255,0.008) 2px,
+      transparent 3px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, #1e1e22 0%, #1a1a1e 100%);
+}
+
+/* ============================================================
+   SCROLLBAR — Minimal Dark Track
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* ============================================================
+   SELECTION STYLING
+   ============================================================ */
+::selection {
+  background: rgba(245,166,35,0.3);
+  color: var(--text-primary);
+}

@@ -1,0 +1,3 @@
+[workspace]
+members = ["klock-core", "klock-tui", "klock-gui/src-tauri", "klock-web", "test_dlopen"]
+resolver = "2"

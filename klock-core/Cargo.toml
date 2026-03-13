@@ -1,0 +1,18 @@
+[package]
+name = "klock-core"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["native"]
+native = ["dep:rodio", "dep:dirs"]
+
+[dependencies]
+chrono = "0.4"
+chrono-tz = { version = "0.10", features = ["serde"] }
+rodio = { version = "0.19", optional = true }
+web-time = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+dirs = { version = "6", optional = true }
